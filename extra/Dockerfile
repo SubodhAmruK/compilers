@@ -3,13 +3,17 @@ FROM judge0/compilers:1.4.0-slim
 # Python for ML
 RUN apt-get update && \
     apt-get install -y python3 python3-pip && \
+    ln -sf /usr/local/python-3.8.1/bin/python3 /usr/bin/python3 && \
+    ln -sf /usr/local/python-3.8.1/bin/pip3 /usr/bin/pip3 && \
     pip3 install \
         mlxtend \
         numpy \
         pandas \
         scikit-learn \
         pytest \
-        scipy && \
+        scipy \
+        matplotlib \
+        seaborn && \
     rm -rf /var/lib/apt/lists/*
 
 # Nim
